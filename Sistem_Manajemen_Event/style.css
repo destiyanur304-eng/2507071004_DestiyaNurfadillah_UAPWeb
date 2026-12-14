@@ -1,0 +1,1841 @@
+/* ==================================================
+   1. PENGATURAN DASAR
+================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #344f6b;
+    --primary-hover: #263d55;
+    --primary-light: #e8eef4;
+    --accent: #7893ad;
+    --background: #f4f6f9;
+    --white: #ffffff;
+    --text: #344256;
+    --muted: #778397;
+    --border: #e0e6ed;
+    --success: #648e7b;
+    --danger: #b75d72;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+    background-color: var(--background);
+}
+
+p {
+    margin-bottom: 10px;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--primary);
+}
+
+h2 {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+h3 {
+    margin-bottom: 10px;
+}
+
+section {
+    margin-bottom: 25px;
+}
+
+article {
+    margin-bottom: 18px;
+}
+
+a {
+    color: var(--primary);
+    transition: 0.3s;
+}
+
+a:link {
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--primary-hover);
+}
+
+
+/* ==================================================
+   2. LAYOUT UTAMA DAN SIDEBAR
+================================================== */
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--background);
+}
+
+.sidebar {
+    width: 255px;
+    min-width: 255px;
+    height: 100vh;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: var(--white);
+    color: var(--text);
+    padding: 25px 17px;
+
+    border-right: 1px solid var(--border);
+    box-shadow: 3px 0 15px rgba(52, 66, 86, 0.05);
+}
+
+/* Identitas aplikasi */
+
+.sidebar-brand {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    align-items: center;
+    column-gap: 11px;
+
+    text-align: left;
+    padding: 5px 7px 22px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.sidebar-brand::before {
+    content: "";
+    grid-row: 1 / span 2;
+
+    width: 46px;
+    height: 46px;
+
+    background-image: url("assets/logo-event.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border-radius: 10px;
+    background-color: var(--white);
+    border: 1px solid var(--border);
+}
+
+.sidebar-brand h1,
+.sidebar-brand h2 {
+    color: var(--primary);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    margin: 0;
+}
+
+.sidebar-brand p {
+    color: var(--muted);
+    font-size: 11px;
+    margin: 0;
+}
+
+/* Navigasi sidebar */
+
+.sidebar-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin: 25px 10px 12px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    background: transparent;
+    padding: 0;
+    margin: 0;
+
+    box-shadow: none;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    width: 100%;
+    padding: 12px 15px;
+
+    color: var(--muted);
+    background-color: transparent;
+
+    border-radius: 8px;
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    transition: 0.25s;
+}
+
+.sidebar-nav a svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.sidebar-nav a:hover {
+    background-color: var(--primary-light);
+    color: var(--primary);
+}
+
+.sidebar-nav a.active {
+    background-color: var(--primary);
+    color: var(--white);
+    font-weight: 600;
+
+    box-shadow: 0 3px 8px rgba(52, 79, 107, 0.16);
+}
+
+.sidebar-nav a:active {
+    background-color: var(--primary-hover);
+    color: var(--white);
+}
+
+/* Logout */
+
+.sidebar-logout {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.sidebar-logout a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background-color: var(--primary);
+    color: var(--white);
+
+    padding: 11px 14px;
+    border-radius: 8px;
+
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.sidebar-logout a svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+.sidebar-logout a:hover {
+    background-color: var(--primary-hover);
+    color: var(--white);
+}
+
+.sidebar-logout a:active {
+    background-color: #1f344a;
+}
+
+
+/* ==================================================
+   3. AREA KONTEN DAN HEADER
+================================================== */
+
+.content-area {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    max-width: none;
+
+    margin: 0;
+    padding: 30px 35px;
+
+    background-color: var(--background);
+}
+
+/* Header konten */
+
+.content-header {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+
+    background-color: var(--background);
+
+    padding: 12px 0;
+    margin-bottom: 28px;
+
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.content-header h1,
+.content-header h2 {
+    color: var(--text);
+    font-size: 27px;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.content-header p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+
+/* ==================================================
+   4. DASHBOARD DAN STATISTIK
+================================================== */
+
+/* Kotak sambutan */
+
+.welcome-section {
+    background-color: var(--primary);
+    color: var(--white);
+
+    border-radius: 12px;
+    padding: 23px 25px;
+    margin-bottom: 28px;
+
+    border: none;
+    box-shadow: 0 5px 16px rgba(38, 61, 85, 0.16);
+}
+
+.welcome-section h2 {
+    color: var(--white);
+    margin-bottom: 7px;
+}
+
+.welcome-section p {
+    color: #e8eef4;
+    margin: 0;
+}
+
+/* Judul bagian dashboard */
+
+.statistics-section > h2,
+.event-section > h2,
+.rundown-section > h2,
+.information-section > h2 {
+    color: var(--primary);
+    font-size: 20px;
+    margin-bottom: 16px;
+}
+
+/* Kartu statistik */
+
+.statistics-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+    margin: 18px 0 28px;
+}
+
+.statistics-container .card {
+    position: relative;
+
+    min-width: 0;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+
+    background-color: var(--white);
+    padding: 23px 20px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: 0 4px 12px rgba(52, 66, 86, 0.06);
+    transition: 0.25s;
+}
+
+.statistics-container .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 16px rgba(52, 66, 86, 0.10);
+}
+
+.statistics-container .card:nth-child(1) {
+    border-top: 4px solid #344f6b;
+}
+
+.statistics-container .card:nth-child(2) {
+    border-top: 4px solid #587895;
+}
+
+.statistics-container .card:nth-child(3) {
+    border-top: 4px solid #91a9c4;
+}
+
+/* Ikon statistik */
+
+.statistics-container .stat-icon {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--primary-light);
+    color: var(--primary);
+
+    border-radius: 10px;
+    margin-bottom: 0;
+}
+
+.statistics-container .stat-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+/* Informasi statistik */
+
+.statistics-container .stat-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.statistics-container .stat-info h3 {
+    color: var(--text);
+    font-size: 14px;
+    margin: 0 0 2px;
+}
+
+.statistics-container .stat-info .stat-number {
+    color: var(--primary);
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Badge status */
+
+.badge-status {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+
+    background-color: var(--primary-light);
+    color: var(--primary);
+
+    font-size: 10px;
+    font-weight: 600;
+
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+
+/* ==================================================
+   5. INFORMASI KEGIATAN
+================================================== */
+
+.event-card {
+    display: block;
+
+    background-color: var(--white);
+    padding: 23px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: 0 3px 12px rgba(52, 66, 86, 0.06);
+}
+
+.event-title {
+    color: var(--primary);
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.event-content {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+
+    gap: 20px;
+    width: 100%;
+}
+
+/* Area logo */
+
+.event-image {
+    width: 145px;
+    min-width: 145px;
+    height: 145px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    padding: 8px;
+
+    background-color: var(--background);
+    border-radius: 10px;
+}
+
+.event-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    padding: 0;
+
+    background-color: transparent;
+    border-radius: 8px;
+}
+
+/* Deskripsi kegiatan */
+
+.event-description {
+    flex: 1;
+    min-width: 0;
+
+    padding: 20px;
+
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.event-description h3 {
+    color: var(--primary);
+    font-size: 19px;
+}
+
+.event-description p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.event-description a {
+    display: inline-block;
+    margin-top: 5px;
+
+    font-weight: 600;
+    text-decoration: none;
+}
+
+
+/* ==================================================
+   6. RUNDOWN KEGIATAN
+================================================== */
+
+.rundown-section {
+    background-color: var(--white);
+    padding: 23px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: 0 3px 12px rgba(52, 66, 86, 0.06);
+}
+
+.rundown-section > p {
+    color: var(--muted);
+}
+
+
+/* ==================================================
+   7. TABEL
+================================================== */
+
+.table-container,
+.tabel-container {
+    width: 100%;
+    overflow-x: auto;
+
+    margin: 18px 0;
+    border-radius: 9px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--white);
+}
+
+th {
+    background-color: var(--primary);
+    color: var(--white);
+
+    font-weight: 600;
+    padding: 13px 10px;
+
+    text-align: center;
+    border: 1px solid var(--border);
+}
+
+td {
+    padding: 11px 10px;
+
+    border: 1px solid var(--border);
+    text-align: center;
+
+    color: var(--text);
+    font-size: 12px;
+}
+
+/* Warna selang-seling baris tabel */
+
+tbody tr:nth-child(even) {
+    background-color: #f6f8fb;
+}
+
+tbody tr:hover {
+    background-color: var(--primary-light);
+}
+
+
+/* ==================================================
+   8. INFORMASI PENDAFTARAN
+================================================== */
+
+.information-section {
+    background-color: var(--white);
+    padding: 23px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: 0 3px 12px rgba(52, 66, 86, 0.06);
+}
+
+/* ID selector */
+
+#informasi-ringkasan {
+    scroll-margin-top: 20px;
+}
+
+/* Judul dan penjelasan */
+
+.information-section .section-heading {
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    color: var(--primary);
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Dua kartu informasi */
+
+.information-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.information-grid .info-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+    min-height: 290px;
+
+    background-color: var(--white);
+    padding: 23px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: 0 3px 12px rgba(52, 66, 86, 0.06);
+    transition: 0.25s;
+}
+
+.information-grid .info-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 16px rgba(52, 66, 86, 0.10);
+}
+
+/* Ikon kartu */
+
+.information-grid .stat-icon {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--primary-light);
+    color: var(--primary);
+
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.information-grid .stat-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+/* Judul kartu */
+
+.information-grid .info-card h2 {
+    color: var(--primary);
+    font-size: 18px;
+    margin-bottom: 9px;
+}
+
+/* Deskripsi */
+
+.information-grid .info-text {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+/* Ringkasan informasi */
+
+.summary-info {
+    width: 100%;
+
+    background-color: #f4f6f9;
+    padding: 13px 15px;
+    margin-bottom: 18px;
+
+    border-radius: 8px;
+    border-left: 3px solid var(--accent);
+}
+
+.summary-info strong {
+    display: block;
+
+    color: var(--primary);
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.summary-info p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0;
+}
+
+.summary-info .stat-number {
+    color: var(--primary);
+    font-size: 25px;
+    font-weight: 700;
+}
+
+/* Tombol kartu */
+
+.information-grid .info-card .btn-primary {
+    display: inline-block;
+    margin-top: auto;
+
+    background-color: var(--primary);
+    color: var(--white);
+
+    padding: 10px 15px;
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: 0.25s;
+}
+
+.information-grid .info-card .btn-primary:hover {
+    background-color: var(--primary-hover);
+    color: var(--white);
+}
+
+
+/* ==================================================
+   9. INFORMASI PENTING / KETENTUAN ACARA
+================================================== */
+
+.event-note {
+    float: left;
+    width: 100%;
+
+    background-color: #f8f9fc;
+
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--accent);
+
+    padding: 20px 22px;
+    margin: 22px 0;
+
+    border-radius: 10px;
+}
+
+.event-note h3 {
+    color: var(--primary);
+}
+
+.event-note p {
+    color: var(--muted);
+    margin: 0;
+}
+
+
+/* ==================================================
+   10. DATA PESERTA
+================================================== */
+
+.container {
+    width: 100%;
+    max-width: none;
+
+    margin: 0 auto 25px;
+    padding: 23px;
+
+    background-color: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: 0 3px 12px rgba(52, 66, 86, 0.06);
+}
+
+.container > h2 {
+    background: transparent;
+    color: var(--text);
+
+    padding: 0;
+    margin: 0 0 12px;
+
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* Tombol tambah dan pencarian */
+
+.aksi-data {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    margin: 22px 0 18px;
+}
+
+.aksi-data > .btn {
+    flex-shrink: 0;
+    margin: 0;
+
+    background-color: var(--primary);
+}
+
+.aksi-data > .btn:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Form pencarian dan filter */
+
+.form-pencarian {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    width: auto;
+    max-width: 100%;
+    margin: 0;
+}
+
+/* Kolom pencarian */
+
+.form-pencarian input[type="search"] {
+    width: 250px;
+    min-width: 150px;
+    height: 40px;
+
+    padding: 8px 12px;
+    margin: 0;
+}
+
+/* Dropdown filter */
+
+.form-pencarian select {
+    width: 170px;
+    min-width: 150px;
+    height: 40px;
+
+    padding: 8px 10px;
+    margin: 0;
+
+    font-size: 12px;
+}
+
+/* Tombol pencarian dan reset */
+
+.form-pencarian button,
+.form-pencarian .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 40px;
+    padding: 0 14px;
+    margin: 0;
+
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+.form-pencarian button {
+    background-color: var(--primary);
+}
+
+.form-pencarian a {
+    background-color: var(--primary-light);
+    color: var(--primary);
+}
+
+.form-pencarian a:hover {
+    background-color: #d8e3ef;
+}
+
+/* Tabel data peserta */
+
+.container .table-container {
+    background-color: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    margin-top: 15px;
+}
+
+.container table th {
+    background-color: var(--primary);
+    color: var(--white);
+    white-space: nowrap;
+}
+
+/* Tombol edit dan hapus */
+
+.btn-edit,
+.btn-hapus {
+    display: inline-block;
+
+    padding: 6px 11px;
+    margin: 2px;
+
+    border-radius: 6px;
+    color: var(--white);
+
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: 0.2s;
+}
+
+.btn-edit {
+    background-color: #587895;
+}
+
+.btn-edit:hover {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+.btn-hapus {
+    background-color: #b75d72;
+}
+
+.btn-hapus:hover {
+    background-color: #923d54;
+    color: var(--white);
+}
+
+
+/* ==================================================
+   11. FORM TAMBAH DAN EDIT
+================================================== */
+
+form {
+    width: 100%;
+}
+
+fieldset {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    padding: 20px;
+    margin-bottom: 20px;
+
+    background-color: var(--white);
+}
+
+legend {
+    color: var(--primary);
+    font-weight: 600;
+    padding: 0 10px;
+}
+
+label {
+    display: block;
+
+    font-weight: 600;
+    margin-bottom: 7px;
+
+    color: var(--text);
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px 13px;
+
+    border: 1px solid #d5dce6;
+    border-radius: 7px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+
+    background-color: var(--white);
+    color: var(--text);
+
+    margin-bottom: 14px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(52, 79, 107, 0.12);
+}
+
+/* Radio dan checkbox */
+
+input[type="radio"],
+input[type="checkbox"] {
+    width: auto;
+    margin: 0 7px 0 0;
+
+    accent-color: var(--primary);
+}
+
+fieldset label:has(input[type="radio"]),
+fieldset label:has(input[type="checkbox"]) {
+    display: inline-flex;
+    align-items: center;
+
+    margin-right: 18px;
+    margin-bottom: 10px;
+
+    font-weight: 400;
+    color: var(--text);
+}
+
+/* Tombol umum */
+
+button,
+.btn {
+    display: inline-block;
+
+    background-color: var(--primary);
+    color: var(--white);
+
+    border: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: 0.25s;
+    margin: 4px 2px;
+}
+
+button:hover,
+.btn:hover {
+    background-color: var(--primary-hover);
+    color: var(--white);
+    transform: translateY(-1px);
+}
+
+button:active,
+.btn:active {
+    background-color: #1f344a;
+    transform: scale(0.98);
+}
+
+.btn-tambah {
+    background-color: var(--success);
+}
+
+/* Pesan error dan sukses */
+
+.pesan-error {
+    background-color: #fcebed;
+    color: #a43c50;
+
+    border: 1px solid #efc2ca;
+    padding: 12px;
+
+    border-radius: 7px;
+    margin-bottom: 15px;
+}
+
+.pesan-sukses {
+    background-color: #e8f4ed;
+    color: #397452;
+
+    border: 1px solid #c4e1cf;
+    padding: 12px;
+
+    border-radius: 7px;
+    margin-bottom: 15px;
+}
+
+
+/* ==================================================
+   12. HALAMAN KONFIRMASI HAPUS
+================================================== */
+
+.content-area > .card {
+    position: relative;
+
+    background-color: var(--white);
+    padding: 25px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: 0 3px 12px rgba(52, 66, 86, 0.06);
+}
+
+.content-area > .card h2 {
+    color: var(--primary);
+
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+}
+
+.content-area > .card p {
+    color: var(--muted);
+}
+
+
+/* ==================================================
+   13. HALAMAN LOGIN DAN REGISTRASI
+================================================== */
+
+.auth-page {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 15px;
+
+    background-color: #edf2f7;
+    background-image: linear-gradient(135deg, #edf2f7, #f8fafc);
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 440px;
+    margin: auto;
+}
+
+.auth-header {
+    text-align: center;
+    color: var(--primary);
+    margin-bottom: 22px;
+}
+
+.auth-header h1 {
+    color: var(--primary);
+    font-size: 29px;
+    margin-bottom: 3px;
+}
+
+.auth-header p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.auth-header span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.auth-card {
+    background-color: var(--white);
+    padding: 30px;
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    box-shadow: 0 6px 22px rgba(52, 66, 86, 0.09);
+}
+
+.auth-card h2 {
+    text-align: center;
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.auth-description {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.auth-card fieldset {
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 9px;
+}
+
+.auth-card input {
+    width: 100%;
+}
+
+.btn-auth {
+    display: block;
+    width: 100%;
+
+    margin: 10px 0 0;
+    padding: 13px;
+
+    background-color: var(--primary);
+}
+
+.btn-auth:hover {
+    background-color: var(--primary-hover);
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 22px;
+}
+
+.auth-footer p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 3px;
+}
+
+.auth-footer a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+.auth-copyright {
+    background: transparent;
+    color: var(--muted);
+
+    margin-top: 18px;
+    padding: 5px;
+
+    text-align: center;
+}
+
+.auth-copyright p {
+    font-size: 12px;
+    margin: 0;
+}
+
+
+/* ==================================================
+   14. FOOTER
+================================================== */
+
+.main-footer {
+    clear: both;
+
+    background-color: transparent;
+    color: var(--muted);
+
+    padding: 15px 0;
+    margin-top: 25px;
+
+    text-align: center;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.main-footer p {
+    margin: 0;
+    font-size: 12px;
+}
+
+
+/* ==================================================
+   15. HALAMAN DAFTAR SESI WORKSHOP
+================================================== */
+
+.session-container {
+    background-color: var(--white);
+    padding: 25px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    margin-bottom: 25px;
+}
+
+.session-container .section-heading {
+    margin-bottom: 25px;
+}
+
+.session-container .section-heading h2 {
+    margin-bottom: 8px;
+    color: var(--text);
+}
+
+.session-container .section-heading p {
+    color: var(--muted);
+    margin: 0;
+}
+
+.session-card {
+    background-color: var(--background);
+    padding: 22px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.session-intro {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+
+    margin-bottom: 22px;
+}
+
+.session-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    background-color: var(--primary-light);
+    color: var(--primary);
+
+    border-radius: 10px;
+}
+
+/* Daftar sesi berbentuk UL */
+
+.session-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.session-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 15px;
+
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+/* Pseudo-class daftar */
+
+.session-list li:first-child {
+    border-left: 1px solid var(--border);
+}
+
+.session-list li:last-child {
+    border-bottom: 1px solid var(--border);
+}
+
+.sesi-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    background-color: var(--primary-light);
+    color: var(--primary);
+
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.sesi-info {
+    flex: 1;
+}
+
+.sesi-info h3 {
+    margin-bottom: 5px;
+    color: var(--text);
+}
+
+.sesi-info p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.session-status {
+    padding: 6px 12px;
+
+    color: #287a4b;
+    background-color: #e7f5ec;
+
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.session-total-info {
+    margin-top: 20px;
+    padding-top: 15px;
+
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+}
+
+.session-total-info strong {
+    color: var(--primary);
+}
+
+.kembali-dashboard {
+    margin-bottom: 25px;
+}
+
+
+/* ==================================================
+   16. TOMBOL UTAMA
+================================================== */
+
+.btn-primary {
+    display: inline-block;
+
+    background-color: var(--primary);
+    color: var(--white);
+
+    padding: 11px 17px;
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: 0.25s;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    color: var(--white);
+}
+
+
+/* ==================================================
+   17. HALAMAN DETAIL ALUR REGISTRASI
+================================================== */
+
+.registration-detail {
+    background-color: var(--white);
+    padding: 25px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: 0 3px 12px rgba(52, 66, 86, 0.06);
+}
+
+/* Daftar tahapan menggunakan OL */
+
+.registration-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    margin-top: 20px;
+    padding-left: 25px;
+}
+
+/* Item tahapan menggunakan LI */
+
+.registration-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+
+    padding: 17px;
+
+    background-color: #f7f9fc;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    margin: 0;
+}
+
+/* Nomor tahapan */
+
+.step-number {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--primary);
+    color: var(--white);
+
+    border-radius: 9px;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* Isi tahapan */
+
+.step-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.step-content h3 {
+    color: var(--primary);
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.step-content p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+
+/* ==================================================
+   18. RESPONSIVE / TAMPILAN HP
+================================================== */
+
+@media screen and (max-width: 768px) {
+
+    /* Sidebar menjadi bagian atas */
+
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 100%;
+
+        min-height: auto;
+        height: auto;
+
+        position: relative;
+        padding: 15px;
+    }
+
+    .sidebar-brand {
+        padding-bottom: 13px;
+    }
+
+    .sidebar-label {
+        margin-top: 15px;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-nav a {
+        flex: 1;
+        min-width: 120px;
+    }
+
+    .sidebar-logout {
+        margin-top: 15px;
+        padding-top: 12px;
+    }
+
+    /* Area konten */
+
+    .content-area {
+        padding: 20px 16px;
+    }
+
+    .content-header {
+        position: relative;
+        padding: 8px 0;
+    }
+
+    .content-header h1,
+    .content-header h2 {
+        font-size: 23px;
+    }
+
+    /* Statistik satu kolom */
+
+    .statistics-container {
+        grid-template-columns: 1fr;
+    }
+
+    /* Informasi kegiatan */
+
+    .event-content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .event-description {
+        width: 100%;
+    }
+
+    .event-image {
+        order: -1;
+        align-self: center;
+    }
+
+    /* Informasi pendaftaran */
+
+    .information-section {
+        padding: 16px;
+    }
+
+    .information-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .information-grid .info-card {
+        min-height: auto;
+    }
+
+    /* Data peserta */
+
+    .aksi-data {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .aksi-data > .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Form pencarian dan filter */
+
+    .form-pencarian {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+
+        width: 100%;
+        gap: 8px;
+    }
+
+    .form-pencarian input,
+    .form-pencarian select,
+    .form-pencarian button,
+    .form-pencarian .btn {
+        width: 100%;
+        min-width: 0;
+        flex-basis: 100%;
+        height: 42px;
+
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    .form-pencarian button,
+    .form-pencarian .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Tabel */
+
+    .table-container,
+    .tabel-container {
+        overflow-x: auto;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th,
+    td {
+        padding: 8px 6px;
+    }
+
+    /* Kotak umum */
+
+    .container,
+    .rundown-section {
+        padding: 16px;
+    }
+
+    .container > h2 {
+        margin: 0 0 12px;
+        padding: 0;
+    }
+
+    /* Form */
+
+    .auth-card {
+        padding: 22px;
+    }
+
+    fieldset {
+        padding: 15px;
+    }
+
+    /* Halaman sesi */
+
+    .sesi-page {
+        padding: 20px 16px;
+    }
+
+    .sesi-page .content-card {
+        padding: 18px;
+    }
+
+    /* Detail alur registrasi */
+
+    .registration-detail {
+        padding: 18px;
+    }
+
+    .registration-steps {
+        padding-left: 20px;
+    }
+
+    .registration-steps li {
+        padding: 14px;
+    }
+}
+
+
+/* ==================================================
+   19. RESPONSIVE UKURAN HP KECIL
+================================================== */
+
+@media screen and (max-width: 420px) {
+
+    .sidebar-brand h1,
+    .sidebar-brand h2 {
+        font-size: 18px;
+    }
+
+    .sidebar-nav a {
+        font-size: 12px;
+        padding: 10px 8px;
+    }
+
+    .content-area {
+        padding: 16px 12px;
+    }
+
+    .form-pencarian {
+        gap: 6px;
+    }
+
+    .btn-edit,
+    .btn-hapus {
+        display: block;
+        margin: 4px auto;
+    }
+
+    .information-grid .info-card {
+        padding: 17px;
+    }
+
+    .sesi-page {
+        padding: 16px 12px;
+    }
+
+    .registration-detail {
+        padding: 15px;
+    }
+
+    .registration-steps {
+        padding-left: 17px;
+    }
+
+    .registration-steps li {
+        gap: 11px;
+    }
+
+    .step-number {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+
+        font-size: 13px;
+    }
+}
